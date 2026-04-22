@@ -2,15 +2,15 @@
 import PackageDescription
 
 let package = Package(
-    name: "osaurus-vision",
+    name: "noma-vision",
     platforms: [.macOS(.v15)],
     products: [
-        .library(name: "osaurus-vision", type: .dynamic, targets: ["osaurus_vision"])
+        .library(name: "noma-vision", type: .dynamic, targets: ["noma_vision"])
     ],
     targets: [
         .target(
-            name: "osaurus_vision",
-            path: "Sources/osaurus_vision",
+            name: "noma_vision",
+            path: "Sources/noma_vision",
             linkerSettings: [
                 .linkedFramework("Vision"),
                 .linkedFramework("CoreImage"),
@@ -18,10 +18,9 @@ let package = Package(
             ]
         ),
         .testTarget(
-            name: "osaurus_vision_tests",
+            name: "noma_vision_tests",
             dependencies: [],
-            path: "Tests",
-            resources: [.copy("Resources")]
+            path: "Tests"
         )
     ]
 )

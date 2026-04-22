@@ -1,6 +1,6 @@
-# Osaurus Vision
+# Noma Vision
 
-An Osaurus plugin that provides macOS Vision framework capabilities for AI agents. Enables text detection, face analysis, background removal, pose detection, and more.
+An Noma plugin that provides macOS Vision framework capabilities for AI agents. Enables text detection, face analysis, background removal, pose detection, and more.
 
 ## Tools
 
@@ -82,7 +82,7 @@ detect_barcodes(image_path: "shipping_label.pdf")
 ## Requirements
 
 - macOS 15.0 or later
-- Osaurus 0.5.0 or later
+- Noma 0.5.0 or later
 
 ## Development
 
@@ -93,18 +93,18 @@ detect_barcodes(image_path: "shipping_label.pdf")
 
 2. Extract manifest (to verify):
    ```bash
-   osaurus manifest extract .build/release/libosaurus-vision.dylib
+   noma manifest extract .build/release/libnoma-vision.dylib
    ```
    
 3. Package (for distribution):
    ```bash
-   osaurus tools package osaurus.vision 0.1.0
+   noma tools package noma.vision 0.1.0
    ```
-   This creates `osaurus.vision-0.1.0.zip`.
+   This creates `noma.vision-0.1.0.zip`.
    
 4. Install locally:
    ```bash
-   osaurus tools install ./osaurus.vision-0.1.0.zip
+   noma tools install ./noma.vision-0.1.0.zip
    ```
    
 ## Publishing
@@ -122,7 +122,7 @@ For manual publishing:
 
 1. Package it with the correct naming convention:
    ```bash
-   osaurus tools package <plugin_id> <version>
+   noma tools package <plugin_id> <version>
    ```
    The zip file MUST be named `<plugin_id>-<version>.zip`.
    

@@ -1018,14 +1018,14 @@ private func makeCString(_ s: String) -> UnsafePointer<CChar>? {
 
 private let manifest = """
   {
-    "plugin_id": "osaurus.vision",
-    "name": "Osaurus Vision",
+    "plugin_id": "noma.vision",
+    "name": "Noma Vision",
     "version": "0.1.0",
     "description": "macOS Vision framework integration for image analysis, text detection, face detection, background removal, and more",
     "license": "MIT",
     "authors": [],
     "min_macos": "15.0",
-    "min_osaurus": "0.5.0",
+    "min_noma": "0.5.0",
     "capabilities": {
       "tools": [
         {
@@ -1284,7 +1284,7 @@ nonisolated(unsafe) private var api: osr_plugin_api = {
   return api
 }()
 
-@_cdecl("osaurus_plugin_entry")
-public func osaurus_plugin_entry() -> UnsafeRawPointer? {
+@_cdecl("noma_plugin_entry")
+public func noma_plugin_entry() -> UnsafeRawPointer? {
   UnsafeRawPointer(&api)
 }

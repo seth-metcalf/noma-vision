@@ -1,14 +1,14 @@
-# Osaurus Vision - Osaurus Plugin
+# Noma Vision - Noma Plugin
 
-This is an Osaurus plugin project. Use this guide to develop, test, and submit the plugin.
+This is an Noma plugin project. Use this guide to develop, test, and submit the plugin.
 
 ## Project Structure
 
 ```
-osaurus-vision/
+noma-vision/
 ├── Package.swift              # Swift Package Manager configuration
 ├── Sources/
-│   └── osaurus_vision/
+│   └── noma_vision/
 │       └── Plugin.swift       # Main plugin implementation
 ├── README.md                  # User-facing documentation
 ├── CLAUDE.md                  # This file (AI guidance)
@@ -19,7 +19,7 @@ osaurus-vision/
 
 ## Architecture Overview
 
-Osaurus plugins use a C ABI interface. The plugin exports a single entry point (`osaurus_plugin_entry`) that returns a function table with:
+Noma plugins use a C ABI interface. The plugin exports a single entry point (`noma_plugin_entry`) that returns a function table with:
 
 - `init()` - Initialize plugin, return context pointer
 - `destroy(ctx)` - Clean up resources
@@ -124,8 +124,8 @@ Add a `secrets` array at the top level of your manifest:
 
 ```json
 {
-  "plugin_id": "dev.example.osaurus-vision",
-  "name": "Osaurus Vision",
+  "plugin_id": "dev.example.noma-vision",
+  "name": "Noma Vision",
   "version": "0.1.0",
   "secrets": [
     {
@@ -148,7 +148,7 @@ private struct MyAPITool {
     
     struct Args: Decodable {
         let query: String
-        let _secrets: [String: String]?  // Secrets injected by Osaurus
+        let _secrets: [String: String]?  // Secrets injected by Noma
     }
     
     func run(args: String) -> String {
@@ -189,7 +189,7 @@ private struct MyAPITool {
 
 ## Using Folder Context (Working Directory)
 
-When a user has a working directory selected in Agent Mode, Osaurus automatically injects the folder context into tool payloads. This allows your plugin to resolve relative file paths.
+When a user has a working directory selected in Agent Mode, Noma automatically injects the folder context into tool payloads. This allows your plugin to resolve relative file paths.
 
 ### Automatic Injection
 
@@ -216,7 +216,7 @@ private struct MyFileTool {
     
     struct Args: Decodable {
         let path: String
-        let _context: FolderContext?  // Folder context injected by Osaurus
+        let _context: FolderContext?  // Folder context injected by Noma
     }
     
     func run(args: String) -> String {
@@ -266,9 +266,9 @@ private struct MyFileTool {
 
 ### From MCP (Model Context Protocol)
 
-MCP tools map directly to Osaurus tools:
+MCP tools map directly to Noma tools:
 
-| MCP Concept | Osaurus Equivalent |
+| MCP Concept | Noma Equivalent |
 |-------------|-------------------|
 | Tool name | `id` in manifest |
 | Input schema | `parameters` (JSON Schema) |
@@ -291,7 +291,7 @@ Example MCP tool conversion:
 }
 ```
 
-Becomes this Osaurus manifest entry:
+Becomes this Noma manifest entry:
 ```json
 {
   "id": "get_weather",
@@ -391,7 +391,7 @@ swift build -c release
 Extract and validate the manifest JSON:
 
 ```bash
-osaurus manifest extract .build/release/libosaurus-vision.dylib
+noma manifest extract .build/release/libnoma-vision.dylib
 ```
 
 Check for:
@@ -406,18 +406,18 @@ Package and install for local testing:
 
 ```bash
 # Package the plugin
-osaurus tools package dev.example.osaurus-vision 0.1.0
+noma tools package dev.example.noma-vision 0.1.0
 
 # Install locally
-osaurus tools install ./dev.example.osaurus-vision-0.1.0.zip
+noma tools install ./dev.example.noma-vision-0.1.0.zip
 
 # Verify installation
-osaurus tools verify
+noma tools verify
 ```
 
-### 4. Test in Osaurus
+### 4. Test in Noma
 
-1. Open Osaurus app
+1. Open Noma app
 2. Go to Tools settings (Cmd+Shift+M → Tools)
 3. Verify your plugin appears
 4. Test each tool by asking the AI to use it
@@ -426,7 +426,7 @@ osaurus tools verify
 
 After making changes:
 ```bash
-swift build -c release && osaurus tools package dev.example.osaurus-vision 0.1.0 && osaurus tools install ./dev.example.osaurus-vision-0.1.0.zip
+swift build -c release && noma tools package dev.example.noma-vision 0.1.0 && noma tools install ./dev.example.noma-vision-0.1.0.zip
 ```
 
 ## Best Practices
@@ -506,10 +506,10 @@ Add to `requirements` array when your tool needs:
 
 ## Submission Checklist
 
-Before submitting to the Osaurus plugin registry:
+Before submitting to the Noma plugin registry:
 
 - [ ] Plugin builds without warnings
-- [ ] `osaurus manifest extract` returns valid JSON
+- [ ] `noma manifest extract` returns valid JSON
 - [ ] All tools have clear descriptions
 - [ ] Parameters use proper JSON Schema
 - [ ] Error cases return valid JSON errors
@@ -523,12 +523,12 @@ Before submitting to the Osaurus plugin registry:
 ```bash
 codesign --force --options runtime --timestamp \
   --sign "Developer ID Application: Your Name (TEAMID)" \
-  .build/release/libosaurus-vision.dylib
+  .build/release/libnoma-vision.dylib
 ```
 
 ### Registry Submission
 
-1. Fork the [osaurus-tools](https://github.com/dinoki-ai/osaurus-tools) repository
+1. Fork the [noma-tools](https://github.com/dinoki-ai/noma-tools) repository
 2. Add `plugins/<your-plugin-id>.json` with metadata
 3. Submit a pull request
 
@@ -536,7 +536,7 @@ codesign --force --options runtime --timestamp \
 
 ### Plugin not loading
 
-- Check `osaurus manifest extract` for errors
+- Check `noma manifest extract` for errors
 - Verify the dylib is properly signed
 - Check Console.app for loading errors
 
@@ -550,4 +550,4 @@ codesign --force --options runtime --timestamp \
 
 - Validate JSON escaping in strings
 - Use proper encoding for special characters
-- Test with `echo '{"param":"value"}' | osaurus manifest extract ...`
+- Test with `echo '{"param":"value"}' | noma manifest extract ...`

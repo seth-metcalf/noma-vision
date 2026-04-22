@@ -10,7 +10,7 @@ import Testing
 struct TestImageGenerator {
   static var tempDir: URL {
     FileManager.default.temporaryDirectory.appendingPathComponent(
-      "osaurus-vision-tests-\(ProcessInfo.processInfo.processIdentifier)")
+      "noma-vision-tests-\(ProcessInfo.processInfo.processIdentifier)")
   }
 
   static func setup() throws {
@@ -290,7 +290,7 @@ final class PluginInvoker: @unchecked Sendable {
     }
     handle = h
 
-    guard let entrySymbol = dlsym(handle, "osaurus_plugin_entry") else {
+    guard let entrySymbol = dlsym(handle, "noma_plugin_entry") else {
       throw NSError(
         domain: "PluginInvoker", code: 2,
         userInfo: [NSLocalizedDescriptionKey: "Failed to find entry point"])
@@ -313,10 +313,10 @@ final class PluginInvoker: @unchecked Sendable {
   private static func findDylib() -> String {
     // Try multiple possible locations
     let possiblePaths = [
-      ".build/debug/libosaurus-vision.dylib",
-      ".build/release/libosaurus-vision.dylib",
-      ".build/arm64-apple-macosx/debug/libosaurus-vision.dylib",
-      ".build/arm64-apple-macosx/release/libosaurus-vision.dylib",
+      ".build/debug/libnoma-vision.dylib",
+      ".build/release/libnoma-vision.dylib",
+      ".build/arm64-apple-macosx/debug/libnoma-vision.dylib",
+      ".build/arm64-apple-macosx/release/libnoma-vision.dylib",
     ]
 
     let fm = FileManager.default
@@ -330,7 +330,7 @@ final class PluginInvoker: @unchecked Sendable {
     }
 
     // Default to debug path
-    return "\(cwd)/.build/arm64-apple-macosx/debug/libosaurus-vision.dylib"
+    return "\(cwd)/.build/arm64-apple-macosx/debug/libnoma-vision.dylib"
   }
 
   func invoke(tool: String, args: [String: Any]) -> [String: Any] {
@@ -365,8 +365,8 @@ struct VisionPluginTests {
     let invoker = PluginInvoker.shared
     let manifest = invoker.getManifest()
 
-    #expect(manifest["plugin_id"] as? String == "osaurus.vision")
-    #expect(manifest["name"] as? String == "Osaurus Vision")
+    #expect(manifest["plugin_id"] as? String == "noma.vision")
+    #expect(manifest["name"] as? String == "Noma Vision")
     #expect(manifest["version"] as? String == "0.1.0")
 
     let capabilities = manifest["capabilities"] as! [String: Any]
